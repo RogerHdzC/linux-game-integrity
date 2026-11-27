@@ -35,6 +35,13 @@ trust. Phase 2 must establish console access and tested recovery before future
 kernel experiments. Existing shared laboratory machines remain limited to already
 reviewed operations. No provisioning or host operation was performed in Phase 1.
 
+On 2026-11-26 the user authorized read-only readiness inspection of the dedicated
+lab and planning of an eBPF experiment, and confirmed console access and tested
+recovery. See [the readiness observations and experiment plan](EBPF_EXPERIMENT_PLAN.md).
+This limited increment does not complete Phase 2, authorize sensor loading or
+skip the enrollment, reconstruction and policy gates. Raw preflight data stays
+private; no host configuration was changed.
+
 A custom `.ko` is a conditional research decision, not an approved implementation.
 No sensor, module or accepted experimental policy would imply cheat absence or
 Vanguard compatibility. Existing firmware keys, TPM ownership and unrelated keys
