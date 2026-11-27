@@ -26,6 +26,7 @@ claim. The extracted libelf headers
 support compiling it without installing a development package on the host.
 
 ```bash
+umask 077
 python3 experiments/ebpf/build.py --lab-kernel 7.0.0-44-generic
 python3 -m unittest discover -s experiments/ebpf/tests -v
 # Repeat from the verified download cache without network access:
@@ -60,7 +61,7 @@ lgi-workload COUNT INTERVAL_US
 
 COUNT is 1..1,000,000; INTERVAL_US is 0..100,000. UID and GID must be nonzero.
 MODE is `observe`, `baseline`, `outside` or `saturation`. The runner requires
-explicit owner invocation as root; it never elevates or changes capabilities.
+explicit owner invocation as root; it never elevates itself or grants capabilities.
 This is a deliberately restricted initial privilege boundary, not a production
 least-privilege loader. BPF tracing normally involves CAP_BPF/CAP_PERFMON and
 cgroup task placement needs separate permissions; actual kernel restrictions

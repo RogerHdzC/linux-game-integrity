@@ -1,5 +1,6 @@
 """All fixture reports and collector events in this suite are synthetic."""
 import copy
+import hashlib
 import importlib.util
 import json
 from pathlib import Path
@@ -33,6 +34,13 @@ class OfflineTests(unittest.TestCase):
 
     def test_c_bounds_and_reconciliation(self):
         subprocess.run([OUT / "core-test"], check=True, timeout=5)
+
+    def test_build_artifacts_match_private_manifest(self):
+        manifest = json.loads((OUT / "manifest.json").read_text())
+        self.assertEqual(OUT.stat().st_mode & 0o777, 0o700)
+        self.assertEqual((OUT / "manifest.json").stat().st_mode & 0o777, 0o600)
+        for name, expected in manifest["artifacts"].items():
+            self.assertEqual(hashlib.sha256((OUT / name).read_bytes()).hexdigest(), expected)
 
     def test_actual_collector_rejects_corruption_duplicates_and_output_failure(self):
         for mode in ("duplicate", "badsize", "output-failure", "blocked-output"):

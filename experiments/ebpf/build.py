@@ -49,7 +49,8 @@ def main():
     compiler = capture("clang-18", "--version")
     if "clang version 18.1.3 " not in compiler.splitlines()[0]:
         parser.error("Clang 18.1.3 is required; do not silently change the build pin")
-    OUT.mkdir(parents=True, exist_ok=True)
+    OUT.mkdir(parents=True, exist_ok=True, mode=0o700)
+    OUT.chmod(0o700)
     downloads = OUT / "downloads"
     downloads.mkdir(exist_ok=True)
     for name, (url, expected) in DOWNLOADS.items():
@@ -136,7 +137,9 @@ def main():
         "artifacts": {name: digest(OUT / name) for name in artifacts},
         "runnerElfDependencies": capture("readelf", "-d", str(OUT / "lgi-runner")),
     }
-    (OUT / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n")
+    manifest_path = OUT / "manifest.json"
+    manifest_path.write_text(json.dumps(manifest, indent=2) + "\n")
+    manifest_path.chmod(0o600)
     print("Built experimental artifacts and private manifest in target/ebpf; nothing loaded.")
 
 

@@ -24,7 +24,7 @@ checks. The owner executes future kernel tests using the
 | Check | Result |
 |---|---|
 | Experimental BPF/userspace compilation | Passed with -Wall -Wextra -Werror |
-| Offline experimental suite | 10 tests passed; all report fixtures and injected events synthetic |
+| Offline experimental suite | 11 tests passed; report fixtures and injected events synthetic; artifact hashes/private modes checked against the build |
 | Actual collector callback negatives | Duplicate/truncated event and full-output failures detected; blocked-pipe write interrupted by test alarm |
 | Standalone workload | 1,000 direct syscalls completed as ordinary user; no attached sensor |
 | Clang static analyzer | No diagnostics for runner/core in executed checks |
@@ -46,6 +46,13 @@ package on the rolling Ubuntu archive. The build now uses the 2026-10-28 Ubuntu
 snapshot; the downloaded package matched the unchanged pinned SHA-256. Dependency
 names are printed before verification so download failures can be diagnosed.
 Directory-scan failures in cgroup selection also explicitly stop the runner.
+
+All four jobs, including the new experimental build/offline suite, then passed
+for the functional snapshot fix in
+[CI run 45937881387](https://github.com/RogerHdzC/linux-game-integrity/actions/runs/45937881387).
+The build now also enforces mode 0700 on its output directory and mode 0600 on
+the private manifest; an additional offline case checks those modes and artifact
+checksums. Kernel execution remains pending regardless of these software results.
 
 ## Pending gates
 
