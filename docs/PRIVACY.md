@@ -64,3 +64,17 @@ storage. Temporary context files are removed after collection through scoped
 Ansible cleanup. Source-control exclusion does not encrypt files; restrict access
 and remove reports when no longer needed. See the verifier README for setup,
 retention ordering and access limitations.
+
+## Experimental eBPF observer
+
+The independent owner-invoked lab runner emits only event kind, monotonic time
+and run-local sequence data, plus bounded counters and workload/resource metrics.
+The selected cgroup ID stays inside the loader/map configuration. Events contain
+no process identities, syscall arguments, filenames, content or memory addresses.
+The workload is synthetic; resulting kernel observations remain unauthenticated.
+
+Build manifests and lab health/BPF-object snapshots can contain local details.
+Keep them private, and keep live test output under ignored `reports/` when moved
+to the development machine. The runbook uses mode-0700 directories and mode-0600
+files. No reports or manifests are uploaded by the experimental CI job. The
+ordinary inventory agent remains unprivileged and does not load the sensor.

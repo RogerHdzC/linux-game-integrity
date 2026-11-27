@@ -116,3 +116,17 @@ historical draft. Typed responses and HTTP tests preserve that boundary. Policy
 acceptance requires all six mandatory checks; nonce/PCR comparisons are only
 VERIFIED after signature verification. Startup requires the migration row and
 cleans up resources on failure. See [results](RESULTS_CONSOLIDATION_PHASE_1.md).
+
+## Isolated eBPF prototype
+
+The separate [experimental observer](../experiments/ebpf/README.md) embeds a
+fixed syscall-entry BPF program in an owner-invoked C/libbpf runner. The program
+filters by a dedicated cgroup before emitting bounded, minimal events. Independent
+attempt/submission/loss counters support reconciliation after detachment. A child
+created before BPF descriptors exist drops identity and capabilities before the
+synthetic workload starts. Nothing changes the inventory or HTTP contracts.
+
+The root runner is a new trusted laboratory component, not a root-resistant
+sensor. Its experimental JSONL only describes collection completeness. No
+connection to enrollment, verifier acceptance or trusted baselines exists. Kernel
+loading, cleanup and overhead require owner-executed tests and independent review.

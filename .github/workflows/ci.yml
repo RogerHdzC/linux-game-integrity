@@ -64,6 +64,23 @@ jobs:
           GITLEAKS_ENABLE_UPLOAD_ARTIFACT: 'false'
           GITLEAKS_ENABLE_SUMMARY: 'true'
 
+  ebpf-offline:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.14'
+      - name: Prepare experimental build tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install --no-install-recommends clang-18=1:18.1.3-1ubuntu1 make binutils libc6-dev linux-libc-dev libelf1t64 zlib1g-dev
+      - name: Compile without loading BPF
+        run: python experiments/ebpf/build.py --lab-kernel not-tested-in-ci
+      - name: Offline synthetic cases and unprivileged workload
+        run: python -m unittest discover -s experiments/ebpf/tests -v
+
   verifier:
     runs-on: ubuntu-24.04
     timeout-minutes: 15

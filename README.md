@@ -103,6 +103,8 @@ docs/                              Threat model, design, limits and results
   and [compatibility matrix](docs/COMPATIBILITY.md).
 - [Lab requirements](docs/LAB.md), [roadmap](docs/ROADMAP.md)
   and [technical references](docs/REFERENCES.md).
+- [Experimental eBPF prototype](experiments/ebpf/README.md): separate bounded
+  observer and offline tests; owner-run kernel validation remains pending.
 
 WSL2 remains suitable for development. A native Debian laboratory now supports
 firmware-interface and TPM command checks; Ubuntu/Fedora native coverage remains

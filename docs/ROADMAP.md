@@ -42,6 +42,13 @@ This limited increment does not complete Phase 2, authorize sensor loading or
 skip the enrollment, reconstruction and policy gates. Raw preflight data stays
 private; no host configuration was changed.
 
+The subsequent implementation request authorizes the isolated eBPF prototype,
+offline tests and owner-executed laboratory procedure described in
+[the experiment runbook](../experiments/ebpf/README.md). The agent does not load
+programs or elevate. Compilation and offline results are separate from pending
+kernel execution, recovery verification, overhead and independent review; this
+does not complete Phase 6 or bypass the hardware-attestation gates.
+
 A custom `.ko` is a conditional research decision, not an approved implementation.
 No sensor, module or accepted experimental policy would imply cheat absence or
 Vanguard compatibility. Existing firmware keys, TPM ownership and unrelated keys

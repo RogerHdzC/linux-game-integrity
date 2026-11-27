@@ -1,7 +1,9 @@
 # Isolated eBPF observation experiment
 
-Status on 2026-11-26: read-only lab preflight executed; experiment planning only.
-No sensor has been implemented, loaded or tested. The owner confirmed a dedicated
+Status on 2026-11-26: read-only lab preflight executed; implementation subsequently
+authorized. An isolated prototype and offline tests now live in
+[experiments/ebpf](../experiments/ebpf/README.md). No sensor has been loaded or
+tested in the kernel. The owner confirmed a dedicated
 disposable machine, local console access and tested recovery. These are owner
 declarations, not independently observed recovery results.
 
