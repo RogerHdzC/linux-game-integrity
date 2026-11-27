@@ -32,7 +32,9 @@ python3 -m unittest discover -s experiments/ebpf/tests -v
 python3 experiments/ebpf/build.py --offline --lab-kernel 7.0.0-44-generic
 ```
 
-The source archives are locked by URL and SHA-256 in build.py. The private
+The source archives are locked by URL and SHA-256 in build.py. The extracted
+development package comes from the dated Ubuntu snapshot, avoiding replacement
+of old versions in rolling archives. The private
 manifest records source commit, dirty flag, individual source hashes, compiler,
 system build-package versions, declared lab kernel and artifact checksums. A
 dirty build is identifiable but is not a release: rebuild from the published

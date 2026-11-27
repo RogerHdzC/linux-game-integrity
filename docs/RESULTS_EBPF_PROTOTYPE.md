@@ -40,6 +40,13 @@ Its npm runtime/full audits returned zero findings locally. See
 [dependency remediation](DEPENDENCY_REMEDIATION_2026_11.md). This does not claim
 that the C dependencies were included in the Rust/Python OSV query.
 
+The first prototype publication's existing quality, verifier and secrets jobs
+passed, but its new offline build encountered HTTP 404 for the pinned development
+package on the rolling Ubuntu archive. The build now uses the 2026-10-28 Ubuntu
+snapshot; the downloaded package matched the unchanged pinned SHA-256. Dependency
+names are printed before verification so download failures can be diagnosed.
+Directory-scan failures in cgroup selection also explicitly stop the runner.
+
 ## Pending gates
 
 Kernel verifier acceptance and attachment, real cgroup isolation, saturation

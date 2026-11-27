@@ -19,7 +19,7 @@ DOWNLOADS = {
         "7ab5feffbf78557f626f2e3e3204788528394494715a30fc2070fcddc2051b7b",
     ),
     "libelf-dev.deb": (
-        "https://archive.ubuntu.com/ubuntu/pool/main/e/elfutils/"
+        "https://snapshot.ubuntu.com/ubuntu/20261028T000000Z/pool/main/e/elfutils/"
         "libelf-dev_0.190-1.1ubuntu0.1_amd64.deb",
         "81affb95c29f7323f2ae24386aaa1f61d311578e3e27c5f78ef7b7d55cd3cf49",
     ),
@@ -53,6 +53,7 @@ def main():
     downloads = OUT / "downloads"
     downloads.mkdir(exist_ok=True)
     for name, (url, expected) in DOWNLOADS.items():
+        print(f"Verifying pinned dependency: {name}", flush=True)
         dest = downloads / name
         if not dest.exists():
             if args.offline:

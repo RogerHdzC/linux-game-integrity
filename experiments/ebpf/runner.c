@@ -104,19 +104,32 @@ static int dedicated_cgroup(const char *path, uint64_t *id)
     close(procs);
     if (n != 0)
         goto fail;
-    DIR *dir = fdopendir(dup(fd));
-    if (!dir)
+    int scan_fd = fcntl(fd, F_DUPFD_CLOEXEC, 0);
+    if (scan_fd < 0)
         goto fail;
+    DIR *dir = fdopendir(scan_fd);
+    if (!dir) {
+        close(scan_fd);
+        goto fail;
+    }
     bool leaf = true;
     struct dirent *entry;
-    while ((entry = readdir(dir))) {
+    for (;;) {
+        errno = 0;
+        entry = readdir(dir);
+        if (!entry) {
+            if (errno)
+                leaf = false;
+            break;
+        }
         if (!strcmp(entry->d_name, ".") || !strcmp(entry->d_name, ".."))
             continue;
         struct stat st;
         if (fstatat(fd, entry->d_name, &st, AT_SYMLINK_NOFOLLOW) != 0 || S_ISDIR(st.st_mode))
             leaf = false;
     }
-    closedir(dir);
+    if (closedir(dir) != 0)
+        leaf = false;
     if (!leaf)
         goto fail;
     union {
